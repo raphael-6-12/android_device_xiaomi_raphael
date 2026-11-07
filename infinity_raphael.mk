@@ -16,6 +16,15 @@ WITH_GAPPS := true
 TARGET_SUPPORTS_BLUR := true
 TARGET_FACE_UNLOCK_SUPPORTED := true
 
+# Sign with our release keys when the shared certs dir is present
+# (certs/ is a symlink to the keys dir, kept outside the source tree).
+# Falls back to test-keys when absent, so the branch still builds anywhere.
+ifneq ($(wildcard certs/releasekey.pk8),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := certs/releasekey
+PRODUCT_OTA_PUBLIC_KEYS := certs/releasekey
+PRODUCT_EXTRA_RECOVERY_KEYS := certs/releasekey
+endif
+
 # OTA uncrypt (block map in /cache); recovery can't mount /data when encrypted.
 PRODUCT_SYSTEM_PROPERTIES += \
     persist.sys.recovery_update=true
