@@ -15,6 +15,12 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     RisingMaintainer="ergdevops"
 TARGET_ENABLE_BLUR := true
 
+# RisingOS's non-A/B OTA script prints ro.build.product in its install banner
+# and stops ("couldn't find ro.build.product in build.prop") without it, but
+# AOSP 17 no longer writes it.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.build.product=raphael
+
 # GMS variant, set from the environment (rising-17.sh):
 #   GApps:   WITH_GMS=true (default)
 #   Vanilla: WITH_GMS=false
