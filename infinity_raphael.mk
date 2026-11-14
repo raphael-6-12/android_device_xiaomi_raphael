@@ -12,7 +12,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Project Infinity X build flags
 INFINITY_MAINTAINER := ergdevops
 TARGET_HAS_UDFPS := true
-WITH_GAPPS := true
+WITH_GAPPS ?= true
 TARGET_SUPPORTS_BLUR := true
 TARGET_FACE_UNLOCK_SUPPORTED := true
 
