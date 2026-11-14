@@ -7,6 +7,11 @@
 # Inherit from sm8150-common
 include device/xiaomi/sm8150-common/BoardConfigCommon.mk
 
+# The 32-bit CPU variant is cortex-a76 (ARMv8.2-A). Stock AOSP build/make
+# stops product configuration unless the 2nd arch variant matches; the
+# common tree's armv8-a only passes LineageOS's relaxed check.
+TARGET_2ND_ARCH_VARIANT := armv8-2a
+
 DEVICE_PATH := device/xiaomi/raphael
 
 # Assert
