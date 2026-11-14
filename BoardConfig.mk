@@ -5,6 +5,13 @@
 #
 
 # Inherit from sm8150-common
+# A microG build keeps no room for GApps: without this, the 1.96 GB that
+# vendor/lineage's BoardConfigReservedSize.mk reserves in product for a later
+# GApps flash pushes the dynamic partitions past the 6 GiB super partition.
+ifeq ($(WITH_MICROG),true)
+WITHOUT_RESERVED_SIZE := true
+endif
+
 include device/xiaomi/sm8150-common/BoardConfigCommon.mk
 
 DEVICE_PATH := device/xiaomi/raphael
