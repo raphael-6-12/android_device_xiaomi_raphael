@@ -8,20 +8,22 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# DerpFest
-DERPFEST_BUILD_TYPE := Official
-TARGET_SUPPORTS_BLUR := true
-TARGET_FACE_UNLOCK_SUPPORTED := true
-TARGET_SUPPORTS_QUICK_TAP := true
-TARGET_INCLUDE_ACCORD := false
-TARGET_CALL_RECORDING_SUPPORTED := true
-WITH_GMS := true
+# RisingOS
+RISING_MAINTAINER := ergdevops
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    RisingChipset="Snapdragon 855" \
+    RisingMaintainer="ergdevops"
+TARGET_ENABLE_BLUR := true
 
-# DerpFest only uncrypts an OTA (block map in /cache) when this is set; without
-# it recovery is handed the /data path, which Lineage recovery can't mount on an
-# encrypted device, and the install aborts.
-PRODUCT_SYSTEM_PROPERTIES += \
-    persist.sys.recovery_update=true
+# GMS variant, set from the environment (rising-17.sh):
+#   GApps:   WITH_GMS=true (default)
+#   Vanilla: WITH_GMS=false
+#   microG:  WITH_GMS=false WITH_MICROG=true
+WITH_GMS ?= true
+WITH_MICROG ?= false
+
+# Release keys, created by rising-17.sh (or gk) in vendor/lineage-priv/keys.
+-include vendor/lineage-priv/keys/keys.mk
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
