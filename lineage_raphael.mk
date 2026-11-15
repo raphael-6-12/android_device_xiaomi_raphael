@@ -15,20 +15,17 @@ TARGET_SUPPORTS_OMX_SERVICE := false
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# DerpFest
-DERPFEST_BUILD_TYPE := Official
-TARGET_SUPPORTS_BLUR := true
-TARGET_FACE_UNLOCK_SUPPORTED := true
-TARGET_SUPPORTS_QUICK_TAP := true
-TARGET_INCLUDE_ACCORD := false
-TARGET_CALL_RECORDING_SUPPORTED := true
-WITH_GMS := true
+# AxionOS
+TARGET_DISABLE_EPPE := true
+AXION_MAINTAINER := NumaanMushtaq
+AXION_PROCESSOR := Snapdragon_855
+AXION_CAMERA_REAR_INFO := 48,13,8
+AXION_CAMERA_FRONT_INFO := 20
+TARGET_ENABLE_BLUR := true
 
-# DerpFest only uncrypts an OTA (block map in /cache) when this is set; without
-# it recovery is handed the /data path, which Lineage recovery can't mount on an
-# encrypted device, and the install aborts.
-PRODUCT_SYSTEM_PROPERTIES += \
-    persist.sys.recovery_update=true
+# GMS variant comes from the environment: "axion raphael user gms" sets
+# WITH_GMS=true, "axion raphael user va" sets WITH_GMS=false.
+WITH_GMS ?= true
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
