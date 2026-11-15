@@ -8,8 +8,8 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# YAAP: microG build (YAAP's manifest has no GApps vendor, so
-# TARGET_BUILD_GAPPS stays unset and vendor/yaap adds vendor/microg).
+# YAAP: GApps with TARGET_BUILD_GAPPS=true (vendor/google/gms), microG
+# otherwise; yaap-17.sh sets it per build.
 TARGET_ENABLE_BLUR := true
 
 # Inherit some common YAAP stuff.
