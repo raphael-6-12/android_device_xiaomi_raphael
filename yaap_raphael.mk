@@ -12,6 +12,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # otherwise; yaap-17.sh sets it per build.
 TARGET_ENABLE_BLUR := true
 
+# LineageOS HALs YAAP's tree lacks (health, livedisplay AIDL; imported into
+# our hardware/lineage/interfaces yaap-17 branch) need framework matrix
+# entries; YAAP's own matrix only has HIDL livedisplay and unversioned health.
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += device/xiaomi/raphael/yaap_lineage_matrix.xml
+
 # Inherit some common YAAP stuff.
 $(call inherit-product, vendor/yaap/config/common_full_phone.mk)
 
