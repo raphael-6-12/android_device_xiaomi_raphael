@@ -17,6 +17,9 @@ TARGET_ENABLE_BLUR := true
 # entries; YAAP's own matrix only has HIDL livedisplay and unversioned health.
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += device/xiaomi/raphael/yaap_lineage_matrix.xml
 
+# YAAP's hardware/qcom-caf/common already puts telephony-ext in the boot jars.
+TARGET_SKIP_TELEPHONY_EXT_BOOT_JAR := true
+
 # Inherit some common YAAP stuff.
 $(call inherit-product, vendor/yaap/config/common_full_phone.mk)
 
