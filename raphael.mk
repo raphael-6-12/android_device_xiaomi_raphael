@@ -8,28 +8,17 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# DerpFest
-DERPFEST_BUILD_TYPE := Official
-TARGET_SUPPORTS_BLUR := true
-TARGET_FACE_UNLOCK_SUPPORTED := true
-TARGET_SUPPORTS_QUICK_TAP := true
-TARGET_INCLUDE_ACCORD := false
-TARGET_CALL_RECORDING_SUPPORTED := true
-WITH_GMS := true
+# LumineDroid (always ships Pixel GMS)
+LUMINE_MAINTAINER := ergdevops
+TARGET_ENABLE_BLUR := true
 
-# DerpFest only uncrypts an OTA (block map in /cache) when this is set; without
-# it recovery is handed the /data path, which Lineage recovery can't mount on an
-# encrypted device, and the install aborts.
-PRODUCT_SYSTEM_PROPERTIES += \
-    persist.sys.recovery_update=true
-
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common LumineDroid stuff.
+$(call inherit-product, vendor/lumine/config/common_full_phone.mk)
 
 # Inherit from raphael device
 $(call inherit-product, device/xiaomi/raphael/device.mk)
 
-PRODUCT_NAME := lineage_raphael
+PRODUCT_NAME := raphael
 PRODUCT_DEVICE := raphael
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Xiaomi
