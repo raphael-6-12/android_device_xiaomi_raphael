@@ -22,6 +22,19 @@ AXION_PROCESSOR := Snapdragon_855
 AXION_CAMERA_REAR_INFO := 48,13,8
 AXION_CAMERA_FRONT_INFO := 20
 TARGET_ENABLE_BLUR := true
+TARGET_INCLUDE_AXFX := true
+
+# Keep our libperfmgr power HAL (the touch/launch boosts are tuned for it)
+# instead of Axion bypassing it, and don't load Axion's kernel modules: the
+# 6.12 kernel doesn't build them.
+TARGET_DISABLES_LIBPERF := false
+TARGET_SHIPS_AXION_KERNEL_MODULES := false
+
+# Axion's per-device configs (ax_kernel_manager.xml, ax_perf_thermal.xml,
+# ax_init_raphael.rc) are looked up in $(DEVICE_PATH) during product config,
+# before BoardConfig sets it.
+DEVICE_PATH := device/xiaomi/raphael
+AXION_SOC := msmnile
 
 # GMS variant comes from the environment: "axion raphael user gms" sets
 # WITH_GMS=true, "axion raphael user va" sets WITH_GMS=false.
