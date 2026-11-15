@@ -84,9 +84,8 @@ PRODUCT_COPY_FILES += \
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 28
 
-# Release config: SystemUI flag overrides for cp2a (scene_container and
-# dual_shade off). Appended so it comes after vendor/lineage's map.
-PRODUCT_RELEASE_CONFIG_MAPS += $(LOCAL_PATH)/configs/release/release_config_map.textproto
+# No cp2a release-config overrides: AICP w16.2 is Android 16 (bp4a), and the
+# cp2a dual_shade/scene_container overrides only apply to Android 17.
 
 # Drop Maps, Photos and Gmail from the image (see RemovePackages/Android.mk)
 PRODUCT_PACKAGES += \
