@@ -1,0 +1,2 @@
+# DisplayFeatures FPS overlay reads the CRTC's measured_fps
+r_dir_file(system_app, vendor_sysfs_graphics)

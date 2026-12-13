@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- raphael-6.12 kernel nodes (DC dimming is dc_dimming there, not dc_dim). -->
+<resources>
+    <string name="config_DisplayFeaturesDcDimPath" translatable="false">/sys/devices/platform/soc/soc:qcom,dsi-display-primary/dc_dimming</string>
+    <string name="config_DisplayFeaturesHbmPath" translatable="false">/sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm</string>
+    <string name="config_DisplayFeaturesFpsPath" translatable="false">/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/measured_fps</string>
+</resources>
