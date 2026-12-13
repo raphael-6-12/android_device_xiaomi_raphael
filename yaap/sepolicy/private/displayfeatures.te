@@ -1,0 +1,7 @@
+type sysfs_displayfeatures, sysfs_type, fs_type;
+
+# DisplayFeatures runs as the system uid
+allow system_app sysfs_displayfeatures:file rw_file_perms;
+
+# init.yaap.raphael.rc hands the nodes to system
+allow init sysfs_displayfeatures:file { getattr setattr };

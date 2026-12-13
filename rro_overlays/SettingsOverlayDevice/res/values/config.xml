@@ -23,4 +23,7 @@
          always 90 Hz). Both hide themselves on the 60 Hz only Visionox panel. -->
     <bool name="config_show_smooth_display">true</bool>
     <bool name="config_show_min_refresh_rate_switch">true</bool>
+
+    <!-- YAAP: legacy UDFPS enrollment UI, as on the msm-4.14 YAAP builds -->
+    <bool name="config_useLegacyUdfpsUi" translatable="false">true</bool>
 </resources>

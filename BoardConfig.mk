@@ -34,3 +34,11 @@ include vendor/xiaomi/raphael/BoardConfigVendor.mk
 ifneq ($(wildcard device/xiaomi/miuicamera/BoardConfig.mk),)
 include device/xiaomi/miuicamera/BoardConfig.mk
 endif
+
+# YAAP: DisplayFeatures sysfs nodes
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/xiaomi/raphael/yaap/sepolicy/private
+BOARD_VENDOR_SEPOLICY_DIRS += device/xiaomi/raphael/yaap/sepolicy/vendor
+
+# YAAP: SurfaceFlinger UDFPS extension (YAAP reads this, not the
+# surfaceflinger udfps_lib Soong variable sm8150-common sets)
+TARGET_SURFACEFLINGER_UDFPS_LIB := //hardware/xiaomi:libudfps_extension.xiaomi

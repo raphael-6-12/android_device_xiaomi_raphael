@@ -1,0 +1,8 @@
+# DisplayFeatures (system_app) writes the panel's DC dimming and HBM nodes
+# (measured_fps is labeled by the QCOM msmnile vendor policy), all exposed by
+# the raphael-6.12 kernel.
+on boot
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/dc_dimming
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/dc_dimming
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
