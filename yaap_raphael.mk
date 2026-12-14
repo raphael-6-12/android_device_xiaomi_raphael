@@ -11,6 +11,12 @@
 # and base_vendor.mk (via full_base_telephony.mk) reads it.
 TARGET_SUPPORTS_OMX_SERVICE := false
 
+# CAS: base_vendor.mk adds the 32-bit HIDL cas@1.2 service for shipping API
+# <= 33, and it overrides the 64-bit AIDL CAS apex (com.android.hardware.cas)
+# that base_vendor.mk installs for every device. Drop the HIDL one so the apex
+# installs. Same placement reason as above.
+TARGET_REQUIRES_HIDL_CAS_HAL := false
+
 # YAAP's hardware/lineage/interfaces has no health or LiveDisplay AIDL HAL;
 # DisplayFeatures below covers DC dimming and HBM instead.
 TARGET_EXCLUDE_LINEAGE_HALS := true
