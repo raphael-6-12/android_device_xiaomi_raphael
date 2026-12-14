@@ -1,0 +1,49 @@
+#
+# Copyright (C) 2021-2022 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Video runs on Codec2 only and android.hardware.media.omx is not in the
+# VINTF manifest, so the OMX service base_vendor.mk adds for shipping API
+# <= 33 can't register and only idles. Set here, not in device.mk: the
+# product config includes this file's body before any inherited makefile,
+# and base_vendor.mk (via full_base_telephony.mk) reads it.
+TARGET_SUPPORTS_OMX_SERVICE := false
+
+# Inherit from those products. Most specific first.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+
+# DerpFest
+DERPFEST_BUILD_TYPE := Official
+TARGET_SUPPORTS_BLUR := true
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_SUPPORTS_QUICK_TAP := true
+TARGET_INCLUDE_ACCORD := false
+TARGET_CALL_RECORDING_SUPPORTED := true
+WITH_GMS := true
+
+# DerpFest only uncrypts an OTA (block map in /cache) when this is set; without
+# it recovery is handed the /data path, which Lineage recovery can't mount on an
+# encrypted device, and the install aborts.
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.recovery_update=true
+
+# Inherit some common PixelOS stuff.
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
+TARGET_BOOT_ANIMATION_RES := 1080
+
+$(call inherit-product, device/xiaomi/raphael/device.mk)
+
+PRODUCT_NAME := custom_raphael
+PRODUCT_DEVICE := raphael
+PRODUCT_MANUFACTURER := Xiaomi
+PRODUCT_BRAND := Xiaomi
+PRODUCT_MODEL := Mi 9T Pro
+
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="raphael-user 11 RKQ1.200826.002 V12.5.2.0.RFKMIXM release-keys" \
+    BuildFingerprint=Xiaomi/raphael/raphael:11/RKQ1.200826.002/V12.5.2.0.RFKMIXM:user/release-keys
