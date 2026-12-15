@@ -15,6 +15,11 @@ TARGET_SUPPORTS_OMX_SERVICE := false
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# Inherit keys only if they are not included before.
+ifndef ANDROID_PRIV_KEYS_MK_INCLUDED
+$(call inherit-product, vendor/lineage-priv/keys/keys.mk)
+endif
+
 # AxionOS
 TARGET_DISABLE_EPPE := true
 AXION_MAINTAINER := NumaanMushtaq
