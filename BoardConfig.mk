@@ -33,3 +33,5 @@ include vendor/xiaomi/raphael/BoardConfigVendor.mk
 ifneq ($(wildcard device/xiaomi/miuicamera/BoardConfig.mk),)
 include device/xiaomi/miuicamera/BoardConfig.mk
 endif
+
+BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
