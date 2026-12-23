@@ -1,7 +1,7 @@
 # Dual shade module (raphael)
 
 The ROM builds SystemUI with `scene_container` and `dual_shade` disabled
-(configs/release/aconfig/cp2a/com.android.systemui): the scene container
+(configs/release/aconfig/cp4a/com.android.systemui): the scene container
 makes the shade less smooth on this device and races the fingerprint unlock
 when the screen turns off. The flags are read-write, so they can be turned on
 at runtime. This module does that with `aflags` (local overrides, applied on
