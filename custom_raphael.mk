@@ -22,19 +22,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # PixelOS
-TARGET_SUPPORTS_BLUR := true
 TARGET_FACE_UNLOCK_SUPPORTED := true
 TARGET_SUPPORTS_QUICK_TAP := true
-TARGET_INCLUDE_ACCORD := false
 TARGET_CALL_RECORDING_SUPPORTED := true
 WITH_GMS := true
 TARGET_SCREEN_WIDTH := 1080
-
-# DerpFest only uncrypts an OTA (block map in /cache) when this is set; without
-# it recovery is handed the /data path, which Lineage recovery can't mount on an
-# encrypted device, and the install aborts.
-PRODUCT_SYSTEM_PROPERTIES += \
-    persist.sys.recovery_update=true
 
 # Inherit some common PixelOS stuff.
 $(call inherit-product, vendor/custom/config/common_full_phone.mk)
