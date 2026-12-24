@@ -22,6 +22,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # PixelOS
+# Ships the Updater app; its feed URLs are in overlay-custom.
+IS_OFFICIAL := true
 TARGET_FACE_UNLOCK_SUPPORTED := true
 TARGET_SUPPORTS_QUICK_TAP := true
 TARGET_CALL_RECORDING_SUPPORTED := true
