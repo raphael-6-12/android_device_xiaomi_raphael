@@ -29,6 +29,23 @@ AUDIO_FEATURE_ENABLED_PCM_OFFLOAD_24 := true
 TARGET_SCREEN_DENSITY := 440
 
 # Kernel
+# Test builds with the Linux 7.3 kernel: RAPHAEL_KERNEL_73_PREBUILT=<dir> in
+# the environment names a directory with Image.gz and
+# sm8150-xiaomi-raphael.dtb of a separately built raphael-7.3 kernel. Only
+# the boot image takes them (mkbootimg uses the last --kernel, --dtb and
+# --cmdline it is given); the kernel headers, dtbo.img and the recovery image
+# still come from the 6.12 source, which is how 7.3 has been tested (its
+# kernel and dtb in the boot partition of a 6.12 ROM). Unset, nothing changes.
+ifneq ($(RAPHAEL_KERNEL_73_PREBUILT),)
+ifeq ($(and $(wildcard $(RAPHAEL_KERNEL_73_PREBUILT)/Image.gz),$(wildcard $(RAPHAEL_KERNEL_73_PREBUILT)/sm8150-xiaomi-raphael.dtb)),)
+$(error RAPHAEL_KERNEL_73_PREBUILT=$(RAPHAEL_KERNEL_73_PREBUILT): no Image.gz and sm8150-xiaomi-raphael.dtb there)
+endif
+# The ROM's boot command line plus the two options the flashed 7.3 kernel
+# was tested with. The bootloader keeps 511 bytes of it.
+BOARD_MKBOOTIMG_ARGS += --cmdline "$(BOARD_KERNEL_CMDLINE) androidboot.super_partition=system raphael.ro_parts=fsg,fsc reboot=warm qcom_tz_diag.arm_hyp=1"
+BOARD_MKBOOTIMG_ARGS += --kernel $(RAPHAEL_KERNEL_73_PREBUILT)/Image.gz
+BOARD_MKBOOTIMG_ARGS += --dtb $(RAPHAEL_KERNEL_73_PREBUILT)/sm8150-xiaomi-raphael.dtb
+endif
 
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
