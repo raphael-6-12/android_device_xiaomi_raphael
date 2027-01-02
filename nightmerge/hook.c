@@ -3,6 +3,7 @@
 // Frames 1-7 go to it. Here frames 3 and 7 wait for that, everything else is developed at once, and our own finish joins the two. No helper, a late helper or another driver build: ArcSoft's photo, as before.
 // setprop debug.camera.nightmerge 0 = off
 // Selfies: the first RAW frame of a photo waits while nightd merges it with the sensor frames from just before and after the tap and cleans the result, which then replaces the equally bright frames of that photo.
+// Video calls have their live picture developed from RAW frames too. A "photo" that starts where the last one ended is such a stream and does not wait.
 // setprop debug.camera.selfiemerge 0 = off
 #define _GNU_SOURCE
 #include <errno.h>
@@ -63,12 +64,12 @@ static void*selfies(void*u){ (void)u; for(;;){ Job*all[8]={next(0)},*j=all[0]; i
    if(ok&&hear(s,'R',j->t+HOLD)){ while(n<8&&(all[n]=next(j->photo)))n++; for(int k=0;k<n;k++)ok=ok&&tell(s,SELFIE+n-1-k,SELFIE_W,SELFIE_H,all[k]->stride,all[k]->fd); ok=ok&&hear(s,'D',ms()+400); } else ok=0;
    if(ok)late=0; L("selfie %d: %d + %d frames around the tap, %s, %d frames of its own, held %.0f ms",j->photo,j->n,m,ok?"merged":"as it came",n,ms()-a); if(s>=0)close(s); }
   for(int k=0;k<n;k++)submitjob(all[k]); } }
-static int selfie(void*ses,const Req*r){ const Cap*c=r->cap; static double last; static uint64_t first; static int photo; if(r->n!=1||!c||c->nin!=1||!c->in||!c->in->stream||c->in->stream->fmt!=RAW10||c->in->stream->w!=SELFIE_W||c->in->stream->h!=SELFIE_H||c->in->kind!=2||off("debug.camera.selfiemerge"))return 0;
+static int selfie(void*ses,const Req*r){ const Cap*c=r->cap; static double last; static uint64_t first,prev; static int photo; if(r->n!=1||!c||c->nin!=1||!c->in||!c->in->stream||c->in->stream->fmt!=RAW10||c->in->stream->w!=SELFIE_W||c->in->stream->h!=SELFIE_H||c->in->kind!=2||off("debug.camera.selfiemerge"))return 0;
  const int*b=mem(c->in->handle); int fd=b&&b[11]>0?fcntl(b[11],F_DUPFD_CLOEXEC,0):-1; double t=ms(); Job*j=fd<0?0:copyjob(ses,r,fd,t); if(!j){if(fd>=0)close(fd);return 0;}
- pthread_mutex_lock(&mx); int a=latestuse(c->in->handle),busy=sbusy||sh; uint64_t R=a<0?0:ring[a].frame; int same=t-last<APART&&R-first<9; last=t; if(!same){photo++;first=R;} j->photo=photo; j->merge=!same&&a>=0&&!busy; static int k; k=same?k+1:0; j->i=k;
+ pthread_mutex_lock(&mx); int a=latestuse(c->in->handle),busy=sbusy||sh; uint64_t R=a<0?0:ring[a].frame; int same=t-last<APART&&R-first<9,live=!same&&R-prev<3; last=t;prev=R; if(!same){photo++;first=R;} j->photo=photo; j->merge=!same&&!live&&a>=0&&!busy; static int k; k=same?k+1:0; j->i=k;
  j->frame=R; if(j->merge){j->depth=ring[(rn-1)&31].frame-R; for(int d=1;d<=BEFORE;d++){int f=grab(R-d,j->stride);if(f>=0)j->before[j->n++]=f;}}
  if(!son){pthread_t p;son=!pthread_create(&p,0,selfies,0);if(son)pthread_detach(p);} int ok=son,id=j->photo,n=j->n,m=j->merge,d=j->depth; if(ok){*st=j;st=&j->next;pthread_cond_signal(&sc);} pthread_mutex_unlock(&mx); if(!ok){close(fd);for(int q=0;q<n;q++)close(j->before[q]);free(j);return 0;}
- L("selfie %d frame %d: sensor frame %llu, %u outputs, %s, sensor %d ahead",id,k,(unsigned long long)R,c->nout,m?"to merge":same?"follows":"camera busy",d); return 1; }
+ L("selfie %d frame %d: sensor frame %llu, %u outputs, %s, sensor %d ahead",id,k,(unsigned long long)R,c->nout,m?"to merge":same?"follows":live?"live stream":"camera busy",d); return 1; }
 static int submit(void*ses,void*r_){ const Req*r=r_; const Cap*c=r->cap; sensed(r);
  if(selfie(ses,r))return 0; if(r->n!=1||!c||c->nin!=1||!c->in||!c->in->stream||c->in->stream->fmt!=RAW10||c->in->stream->w!=4000||c->in->stream->h!=3000||c->in->kind!=2||c->nout!=1||!c->out||!c->out->stream||c->out->stream->fmt!=NV21||!night())return real(ses,r_);
  static double last; static int k; double t=ms(); pthread_mutex_lock(&mx); if(t-last>700||k>=8)k=0; last=t; int i=k++; pthread_mutex_unlock(&mx);
