@@ -196,6 +196,15 @@ CAMERA_HAL_PATCHES = [
         '3f8902719731971a491f15513f8902719a319a1ac91d15513f8902718e318e1a'
         'c0035fd61f2003d5566964656f346b45',
     ),
+    # Flush: ask again whether everything is done before the 1 s fallback
+    # wait. The stored flag can miss the last result, and then nothing ends
+    # the wait. The code takes the place of a debug log call.
+    (0x5aa250, '09000014'),
+    (0x5aa26c, '13000014'),
+    (0x5aa274, 'e00319aa32e6ff97630640f920f740f9f4ffff17'),
+    # IFE crop: no error line per frame in 4K video. The same line for the
+    # width is an info line and already off.
+    (0x348d58, '43000014'),
 ]
 
 # EISv3 looks 30 frames ahead, but the IFE has 35 buffers and 3 to 4 are always
@@ -265,7 +274,7 @@ blob_fixups: blob_fixups_user_type = {
         .sig_replace('01 69 30 B6 22 2E 00 94', '48 03 00 14 22 2E 00 94')
         .call(byte_patch(
             'd15204654c4ded6431dcde54ea56330e659aa45be4becc50425a37c56fb08835',
-            '0e625d265dd34e4d9859567506754d6811c7cda5bf613d7ccd293c89ea88d2f0',
+            'f4b5d8d6875ce5484a972cac6363dcb493d4f59c1f451b26a3a2e2ebd52645d7',
             CAMERA_HAL_PATCHES)),
     'vendor/lib64/camera/components/com.qti.node.eisv3.so': blob_fixup()
         .call(byte_patch(
